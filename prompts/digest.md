@@ -63,7 +63,7 @@ git for-each-ref --format='%(refname:short)%09%(committerdate:short)%09%(authorn
 
 ## Step 6 - write CHANGELOG-GUILDMAS.md
 
-Keep every existing run section. Prepend exactly one new section, newest first, immediately after the `# ` title line, above the italic preamble and above every older section:
+Keep every existing run section. Prepend exactly one new section, newest first, immediately below the italic preamble line and above every older section, so the file always opens with the title, the preamble, then the newest night:
 
 ```
 ## <Month D, YYYY> - <festive greeting, eight words or fewer>
@@ -79,6 +79,8 @@ Rules:
 - One line per item. No tables, no paragraphs, no emoji spam, at most three tasteful holiday touches in the whole section.
 - If there were no pull requests or no commits, say so in a single bullet instead of leaving a blank section. Do not invent entries.
 - Never reorder, edit or drop an older section. If the file does not exist, create it starting with `# Guildmas Changelog` and one italic line: `Newest night first. Written by Droid, on a schedule, while I sleep.`
+- If a section for `TODAY` already exists (a second run on the same day), replace that whole section with the fresh one instead of adding a duplicate. Never touch any older section.
+- Writing the file is the last thing you do to it: read the file first, then write the complete new content once, keeping every older section byte for byte.
 
 ## Step 7 - write NAUGHTY-OR-NICE.md (full rewrite)
 
