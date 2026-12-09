@@ -1,3 +1,14 @@
 # Naughty or Nice
 
-Nothing audited yet. The first nightly run fills this in and rewrites it every night after that.
+December 9, 2026 - the nightly audit.
+
+## Nice
+
+- 1 pull request merged since 2026-12-09: #1 Note the key rotation todo beside the push step (farhan-beg)
+- 4 commits landed in the window
+- No todo or fixme hits in .gitignore, .lastrun, CHANGELOG-GUILDMAS.md, LICENSE, NAUGHTY-OR-NICE.md, README.md, droid-settings.json, or prompts
+
+## Naughty
+
+- .github/workflows/nightly.yml:49 - TODO: rotate the Nebius key before it expires, this repo runs on a personal BYOK key
+- origin/experiment/old-idea - last commit 2026-09-25

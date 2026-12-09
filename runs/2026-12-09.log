@@ -1,0 +1,13 @@
+Nightly Guildmas digest complete.
+
+- Window: `SINCE` 2026-12-09 00:00:00Z (`.lastrun` held today's date, so the window was today only) through run time.
+- Pull requests merged: 1 — #1 by farhan-beg.
+- Commits in window: 4 total, 3 notable after filtering the merge commit.
+- Open todo/fixme: 1 — `.github/workflows/nightly.yml:49`.
+- Stale remote branches: 1 — `origin/experiment/old-idea` (last commit 2026-09-25, before the 2026-11-09 cutoff).
+
+Files written:
+- `CHANGELOG-GUILDMAS.md` — new December 9 section prepended above the preamble, matching the required bullet format.
+- `NAUGHTY-OR-NICE.md` — fully rewritten with the Nice and Naughty audits.
+
+`.lastrun` already contained exactly `2026-12-09`, so I left it unchanged as instructed. No repository state was altered beyond those two content files; `runs/` remains untracked as it was at start.
