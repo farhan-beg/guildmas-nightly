@@ -40,13 +40,13 @@ Pick notable commits: skip subjects that start with `Merge `, `chore: nightly gu
 
 ## Step 4 - open todo and fixme comments
 
-Run exactly this command. The split pattern is deliberate, so this prompt file cannot match itself:
+Run exactly this command. The split pattern is deliberate, so this prompt file cannot match itself, and the report file is excluded because it quotes the very comments being counted:
 
 ```
-grep -rnE --exclude-dir=.git --exclude-dir=runs --exclude-dir=node_modules '(TO|FI)(DO|XME)' .
+grep -rnE --exclude-dir=.git --exclude-dir=runs --exclude-dir=node_modules --exclude=NAUGHTY-OR-NICE.md '(TO|FI)(DO|XME)' .
 ```
 
-Record every hit as `path:line` plus the comment text, trimmed to about 120 characters. Never edit, remove or "fix" a comment.
+Record every hit as `path:line` plus the comment text, trimmed to about 120 characters. Never edit, remove or "fix" a comment. If the command prints nothing, the repo is clean of them tonight.
 
 ## Step 5 - remote branches and their last commit dates
 
