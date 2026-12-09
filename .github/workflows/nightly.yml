@@ -45,3 +45,5 @@ jobs:
           fi
           git commit -m "chore: nightly guildmas digest $(date -u +%F)"
           git push
+
+# TODO: rotate the Nebius key before it expires, this repo runs on a personal BYOK key
