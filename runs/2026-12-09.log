@@ -1,14 +1,14 @@
-Done. This was a same-day rerun: `.lastrun` held `2026-12-09`, so the window was 2026-12-09 00:00:00Z and I replaced today's changelog section rather than adding a duplicate.
+Nightly digest complete. All commands succeeded, so nothing in tonight's output is blocked.
 
-- Window: `SINCE=2026-12-09` 00:00:00Z through now
-- Pull requests merged: 1 (#1 "Note the key rotation todo beside the push step", farhan-beg)
-- Commits in window: 10 total; 6 notable after skipping merge and nightly-digest subjects
-- Open todo/fixme: 1 (`.github/workflows/nightly.yml:49`)
-- Stale remote branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25); `origin/chore/note-key-rotation` is current
+- **Window:** 2026-12-09 00:00:00 UTC through 2026-12-09 (same-day rerun; today's section was replaced, not stacked)
+- **Merged PRs:** 1
+- **Commits:** 7 listed after skipping 4 nightly digest commits and 1 merge commit (12 landed in the window)
+- **Open todos:** 1
+- **Stale branches:** 1 (`origin/experiment/old-idea`, last commit 2026-09-25, roughly 75 days idle)
 
-Files written:
-- `CHANGELOG-GUILDMAS.md` — today's section replaced in place, preamble and title preserved
-- `NAUGHTY-OR-NICE.md` — full rewrite
-- `.lastrun` — left untouched, already `2026-12-09`
+**Files written**
+- `CHANGELOG-GUILDMAS.md` — new December 9 section under the preamble, replacing the earlier same-day section
+- `NAUGHTY-OR-NICE.md` — full audit rewrite
+- `.lastrun` — left untouched, already contained `2026-12-09`
 
-`git status` shows only those two tracked edits (plus the pre-existing `runs/2026-12-09.log` log churn from the harness). No repository state was changed beyond the two output files.
+`git status` shows only the two audit files changed by me plus the pre-existing `runs/2026-12-09.log` modification. No commits or pushes were made.
