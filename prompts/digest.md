@@ -1,90 +1,70 @@
-# Nightly Guildmas digest
+# nightly guildmas digest
 
-You are Droid, running headless inside a fresh GitHub Actions checkout of this repository. Nobody is watching and nobody can answer questions, so never ask for confirmation and never stop halfway. Work from the current working directory and finish by writing the three output files described below.
+You're Droid, running headless in a fresh Actions checkout of this repo. Nobody is watching and nobody can answer questions, so don't ask, don't stop halfway, finish the whole job and write the three files at the end.
 
-This run is analysis plus three file writes. Every shell command here is read-only. Do not run `git commit`, `git push`, `git fetch`, `git remote`, `git checkout`, `git switch`, `git reset` or anything else that changes repository state, and do not touch the network beyond the `gh` reads below. Do not edit any file other than `CHANGELOG-GUILDMAS.md`, `NAUGHTY-OR-NICE.md` and `.lastrun`. Do not delete anything.
+Ground rules, most of them learned the hard way over a few broken nights:
 
-Write all three files with your file writing tools. Never write a file with a shell redirect or a heredoc (`>`, `>>`, `tee`), because those are blocked at this autonomy level and will end the run. Read with shell commands, write with file tools.
+- Read-only shell only. No git commit, push, fetch, checkout, switch or reset, nothing that changes repo state, and no network beyond the gh reads below.
+- Write files with your file tools, never shell redirects or heredocs. auto low blocks those and the run dies right there. Read with shell, write with file tools.
+- Only CHANGELOG-GUILDMAS.md, NAUGHTY-OR-NICE.md and .lastrun get written. Touch nothing else, delete nothing.
+- Every number, path, line and date comes from the commands below. Never invent a PR, commit or branch. If a command fails, say so plainly in tonight's output and keep going with what you have.
+- Print a short line before each step so the log in runs/ reads like a story.
 
-Print a short progress line before each step so the log in `runs/` reads like a story.
+The window:
 
-## Step 1 - the window
+- TODAY is `date -u +%F`
+- SINCE is the date on the first line of .lastrun. Missing, empty or not a date: 24 hours ago.
+- The window starts at SINCE 00:00:00 UTC.
 
-- `TODAY=$(date -u +%F)`
-- Read the first line of `.lastrun`. If it is a valid `YYYY-MM-DD` date, that date is `SINCE`.
-- If `.lastrun` is missing, empty or not a date, use 24 hours ago: `SINCE=$(date -u -d '24 hours ago' +%F)`.
-- Treat `SINCE` as the start of that day in UTC, 00:00:00Z.
-
-## Step 2 - merged pull requests since SINCE
-
-Run exactly:
+Merged PRs since SINCE:
 
 ```
-gh pr list --state merged --limit 100 --search "merged:>=$SINCE" --json number,title,author,mergedAt --jq '.[] | "\(.number)\t\(.title)\t\(.author.login)\t\(.mergedAt)"'
+gh pr list --state merged --limit 100 --search "merged:>=$SINCE" --json number,title,author,mergedAt
 ```
 
-`GH_TOKEN` is already exported in this environment, so `gh` works without any extra login.
+GH_TOKEN is already in the env, gh just works. If that prints nothing, list the last 100 merged without the search filter and keep the rows whose mergedAt is SINCE or later. If gh itself fails, note it in tonight's changelog section and continue with an empty list. You want number, title and author login per PR.
 
-- If that prints nothing, run `gh pr list --state merged --limit 100 --json number,title,author,mergedAt ...` and keep only the rows whose `mergedAt` is on or after `SINCE`.
-- If `gh` itself fails (network, auth, rate limit), print the error, continue with an empty list, and say plainly in the changelog section that pull request data was unavailable this run. Never invent a number, title or author.
-
-You need, per pull request: number, title, author login.
-
-## Step 3 - commits since SINCE
+Commits since SINCE:
 
 ```
 git log --since="$SINCE 00:00:00" --date=short --pretty=format:'%h%x09%ad%x09%an%x09%s'
 ```
 
-Pick notable commits: skip subjects that start with `Merge `, `chore: nightly guildmas digest` and `Initial commit`. Keep up to 10 of the rest, newest first. If nothing is left, fall back to the 5 most recent commits in the repo and mention the quiet window.
+Skip Merge commits, the nightly digest commits and Initial commit. Keep up to 10 of the rest, newest first. Window empty? Fall back to the 5 most recent commits and say the window was quiet.
 
-## Step 4 - open todo and fixme comments
-
-Run exactly this command. The split pattern is deliberate, so this prompt file cannot match itself, and the report file is excluded because it quotes the very comments being counted:
+Open todos:
 
 ```
 grep -rnE --exclude-dir=.git --exclude-dir=runs --exclude-dir=node_modules --exclude=NAUGHTY-OR-NICE.md '(TO|FI)(DO|XME)' .
 ```
 
-Record every hit as `path:line` plus the comment text, trimmed to about 120 characters. Never edit, remove or "fix" a comment. If the command prints nothing, the repo is clean of them tonight.
+The pattern is split so this prompt can't match itself, and NAUGHTY-OR-NICE.md is excluded because it quotes the very comments it counts. Record each hit as path:line plus the comment, trimmed to about 120 chars. Never edit or "fix" a comment. Nothing printed means the repo is clean tonight.
 
-## Step 5 - remote branches and their last commit dates
-
-The checkout uses `fetch-depth: 0`, so every remote branch already exists as a remote-tracking ref. Do not fetch.
+Remote branches:
 
 ```
 git for-each-ref --format='%(refname:short)%09%(committerdate:short)%09%(authorname)' refs/remotes/origin
 ```
 
-- Drop `origin`, `origin/HEAD` and `origin/main` (the branch this job runs on).
-- If a ref has an empty date, resolve it with `git log -1 --format=%cs <ref>`.
-- A branch is stale when its last commit date is earlier than `date -u -d '30 days ago' +%F`.
-- Report the last commit date. You can add the rough days idle, but the date is what matters.
+The checkout is full history, everything is already there, don't fetch. Drop origin, origin/HEAD and origin/main. A branch is stale when its last commit is older than 30 days. Report the date, rough days idle if you want. Empty date on a ref? Resolve it with `git log -1 --format=%cs <ref>`.
 
-## Step 6 - write CHANGELOG-GUILDMAS.md
+CHANGELOG-GUILDMAS.md:
 
-Keep every existing run section. Prepend exactly one new section, newest first, immediately below the italic preamble line and above every older section, so the file always opens with the title, the preamble, then the newest night:
+- Read the file first, then write the complete new content in one go. Older sections stay byte for byte, never reordered, never edited, never dropped.
+- Tonight's section goes on top, right under the italic preamble, newest night first.
+- Section shape:
 
 ```
-## <Month D, YYYY> - <festive greeting, eight words or fewer>
-
-- PR #<number> <title> (<author>)
-- commit <short-sha> <subject> (<author name>)
+## <Month D, YYYY> - <short festive line, eight words or fewer>
 ```
 
-Rules:
+then one bullet per PR, `PR #<number> <title> (<author>)`, then one bullet per commit, `commit <sha> <subject> (<author name>)`.
+- One line per item. No tables, no paragraphs. At most three holiday touches in the whole section, holiday-flavoured but honest.
+- Same-day rerun replaces today's existing section instead of stacking a duplicate. Older sections are never touched.
+- No PRs or commits in the window? One bullet saying so. A boring honest bullet beats a blank or made-up one.
+- If the file doesn't exist yet, start it with `# Guildmas Changelog` and this italic line: `Newest night first. Written by Droid, on a schedule, while I sleep.`
 
-- `<Month D, YYYY>` is `TODAY`, for example `December 9, 2026`. The greeting is holiday-flavoured but honest, for example `the repo stirs, nothing is broken` or `one PR nestled snug in main`.
-- One bullet per pull request first (number, title, author), then one bullet per notable commit (short sha, subject, author name).
-- One line per item. No tables, no paragraphs, no emoji spam, at most three tasteful holiday touches in the whole section.
-- If there were no pull requests or no commits, say so in a single bullet instead of leaving a blank section. Do not invent entries.
-- Never reorder, edit or drop an older section. If the file does not exist, create it starting with `# Guildmas Changelog` and one italic line: `Newest night first. Written by Droid, on a schedule, while I sleep.`
-- If a section for `TODAY` already exists (a second run on the same day), replace that whole section with the fresh one instead of adding a duplicate. Never touch any older section.
-- Writing the file is the last thing you do to it: read the file first, then write the complete new content once, keeping every older section byte for byte.
-
-## Step 7 - write NAUGHTY-OR-NICE.md (full rewrite)
-
-Overwrite the file completely with exactly this shape:
+NAUGHTY-OR-NICE.md, full rewrite every run:
 
 ```
 # Naughty or Nice
@@ -93,30 +73,13 @@ Overwrite the file completely with exactly this shape:
 
 ## Nice
 
-- ...
-
 ## Naughty
-
-- ...
 ```
 
-Nice list, one line per item and factual:
+Nice: PRs merged since SINCE with their numbers, or a line saying none, commits landed in the window, and the top-level files that came up clean in the todo grep, only ones you actually checked.
+Naughty: each todo as `path:line - comment`, each stale branch as `origin/<name> - last commit <YYYY-MM-DD>`.
+Empty list gets one honest line, like `nothing naughty tonight, the elves checked twice`. Festive tone, but every number, path and date is real.
 
-- how many pull requests merged since `SINCE`, with their numbers, or a line saying no pull requests merged since `SINCE`
-- how many commits landed in the window
-- which top-level files and directories produced no todo or fixme hit, naming the ones you actually checked
+.lastrun: write TODAY plus a newline, nothing else. Already today's date in there? Leave it alone.
 
-Naughty list, one line per item and factual:
-
-- every open todo or fixme as `path:line - comment text`
-- every stale remote branch as `origin/<name> - last commit <YYYY-MM-DD>`
-
-If a list is empty, write one line saying so, for example `nothing naughty tonight, the elves checked twice` or `nothing especially nice to report`. Festive tone, but every number, path, line and date must come from the commands above. Never guess.
-
-## Step 8 - update .lastrun
-
-Write `TODAY` plus a newline into `.lastrun` with your file writing tool, and nothing else. If the file already holds that exact date, leave it alone.
-
-## Finish
-
-Print a short summary: the window used, pull request count, commit count, todo count, stale branch count, and the three files written. Then stop.
+Finish by printing the window used, the PR count, commit count, todo count, stale branch count, and the three files written. Then stop.
