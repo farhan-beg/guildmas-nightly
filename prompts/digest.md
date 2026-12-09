@@ -12,8 +12,35 @@ Ground rules, most of them learned the hard way over a few broken nights:
 
 The window:
 
-- TODAY is `date -u +%F`
-- SINCE is the date on the first line of .lastrun. Missing, empty or not a date: 24 hours ago.
+- .lastrun holds two YYYY-MM-DD lines: the last window start (since), then the last run date (ran).
+- Same-day rerun: reuse stored since. New day: start from stored ran. A single old-style line is ran, with since set to ran minus 24 hours. Missing, empty or invalid dates: 24 hours ago.
+- Run this read-only calculation to get TODAY and SINCE:
+
+```bash
+TODAY=$(date -u +%F)
+SINCE=$(date -u -d '24 hours ago' +%F)
+valid_date() {
+  [[ "$1" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] &&
+    [[ "$(date -u -d "$1" +%F 2>/dev/null)" == "$1" ]]
+}
+if [[ -f .lastrun ]]; then
+  mapfile -t LASTRUN < .lastrun
+  if [[ ${#LASTRUN[@]} -eq 1 ]] && valid_date "${LASTRUN[0]}"; then
+    RAN=${LASTRUN[0]}
+    SINCE=$(date -u -d "$RAN 00:00:00 UTC -24 hours" +%F)
+  elif [[ ${#LASTRUN[@]} -eq 2 ]] && valid_date "${LASTRUN[0]}" && valid_date "${LASTRUN[1]}"; then
+    STORED_SINCE=${LASTRUN[0]}
+    RAN=${LASTRUN[1]}
+    if [[ "$RAN" == "$TODAY" ]]; then
+      SINCE=$STORED_SINCE
+    else
+      SINCE=$RAN
+    fi
+  fi
+fi
+printf 'TODAY=%s\nSINCE=%s\n' "$TODAY" "$SINCE"
+```
+
 - The window starts at SINCE 00:00:00 UTC.
 
 Merged PRs since SINCE:
@@ -80,6 +107,6 @@ Nice: PRs merged since SINCE with their numbers, or a line saying none, commits 
 Naughty: each todo as `path:line - comment`, each stale branch as `origin/<name> - last commit <YYYY-MM-DD>`.
 Empty list gets one honest line, like `nothing naughty tonight, the elves checked twice`. Festive tone, but every number, path and date is real.
 
-.lastrun: write TODAY plus a newline, nothing else. Already today's date in there? Leave it alone.
+.lastrun: write SINCE on the first line and TODAY on the second, each followed by a newline, nothing else. Same-day reruns keep the same SINCE, so replacing today's section never drops earlier entries from its window.
 
 Finish by printing the window used, the PR count, commit count, todo count, stale branch count, and the three files written. Then stop.

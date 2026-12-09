@@ -16,12 +16,16 @@ Droid reads this repo and writes two files back:
   every open todo and fixme comment,
   plus branches that have gone quiet for a month
 
-It bumps the date in .lastrun too.
-That's the window the next night starts from.
+It writes two dates in .lastrun too:
+the window start, then the run date.
+The next night starts from that run date.
+Same-day reruns keep the original window.
 
 The workflow commits all of it to main,
 so the proof just sits there:
-runs/ holds the raw nightly logs,
+runs/ holds the raw logs, even when the digest fails,
+named by UTC date, Actions run ID and a unique suffix.
+Reruns never overwrite an old log,
 the Actions tab has the history.
 
 The model lives in droid-settings.json,

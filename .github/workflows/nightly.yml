@@ -12,8 +12,6 @@ jobs:
   digest:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,13 +25,16 @@ jobs:
 
       - name: Run Droid digest
         env:
+          NEBIUS_API_KEY: ${{ secrets.NEBIUS_API_KEY }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -euo pipefail
           mkdir -p runs
-          droid exec --settings droid-settings.json -m custom:nebius-ds-flash -f prompts/digest.md --auto low 2>&1 | tee "runs/$(date -u +%F).log"
+          log=$(mktemp "runs/$(date -u +%F)-${{ github.run_id }}-XXXXXX.log")
+          droid exec --settings droid-settings.json -m custom:nebius-ds-flash -f prompts/digest.md --auto low 2>&1 | tee "$log"
 
       - name: Commit and push results
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
