@@ -14,7 +14,10 @@ Droid reads this repo, then writes two files back:
   every open todo and fixme comment,
   plus every branch that has gone quiet for a month
 
-The workflow commits both into main.
+It also bumps the date in .lastrun,
+which is the window the next night starts from.
+
+The workflow commits all of it into main.
 So the proof is sitting right there:
 runs/ has the raw nightly logs,
 and the Actions tab has the history.
