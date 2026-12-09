@@ -1,13 +1,10 @@
-Nightly Guildmas digest complete.
+The digest is complete.
 
-- Window: `SINCE` 2026-12-09 00:00:00Z (`.lastrun` held today's date, so the window was today only) through run time.
-- Pull requests merged: 1 — #1 by farhan-beg.
-- Commits in window: 4 total, 3 notable after filtering the merge commit.
-- Open todo/fixme: 1 — `.github/workflows/nightly.yml:49`.
-- Stale remote branches: 1 — `origin/experiment/old-idea` (last commit 2026-09-25, before the 2026-11-09 cutoff).
+- **Window:** 2026-12-09 00:00:00Z to 2026-12-09, replacing the earlier same-day section.
+- **Pull requests:** 1 merged, #1 by farhan-beg.
+- **Commits:** 6 landed in the window, 4 notable after skipping the merge and nightly digest commits.
+- **Todos:** 1 real open TODO at `.github/workflows/nightly.yml:49`. The grep also matched the previous report's own quotation of that TODO; I did not count that as a separate open item.
+- **Stale branches:** 1, `origin/experiment/old-idea`, last commit 2026-09-25.
+- **Files:** wrote `CHANGELOG-GUILDMAS.md` and `NAUGHTY-OR-NICE.md`. `.lastrun` already held `2026-12-09` plus a newline, so it was left unchanged as instructed.
 
-Files written:
-- `CHANGELOG-GUILDMAS.md` — new December 9 section prepended above the preamble, matching the required bullet format.
-- `NAUGHTY-OR-NICE.md` — fully rewritten with the Nice and Naughty audits.
-
-`.lastrun` already contained exactly `2026-12-09`, so I left it unchanged as instructed. No repository state was altered beyond those two content files; `runs/` remains untracked as it was at start.
+I verified the changelog retains its title and preamble with exactly one current section, and that `git status` shows only the two intended files changed, alongside the pre-existing `runs/2026-12-09.log` modification.
