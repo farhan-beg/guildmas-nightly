@@ -1,0 +1,14 @@
+Nightly digest complete. Same-day rerun kept the stored window start, and today's existing changelog section was replaced rather than duplicated.
+
+- **Window:** 2026-12-08 00:00:00 UTC through 2026-12-09 (run date)
+- **PRs merged:** 1 — #1 Note the key rotation todo beside the push step (farhan-beg)
+- **Commits:** 14 landed in the window; 8 reported after skipping 5 nightly digest commits and 1 merge commit
+- **Todos:** 1 — `.github/workflows/nightly.yml:50` (Nebius key rotation note)
+- **Stale branches:** 1 — `origin/experiment/old-idea`, last commit 2026-09-25 (75 days)
+
+Files written:
+- `CHANGELOG-GUILDMAS.md` — new December 9 section with the PR and 8 commits
+- `NAUGHTY-OR-NICE.md` — full audit rewrite
+- `.lastrun` — `2026-12-08` / `2026-12-09`
+
+`git status` shows only the two Markdown files modified; `.lastrun` matches its prior committed content, and the untracked `runs/` log was already there.

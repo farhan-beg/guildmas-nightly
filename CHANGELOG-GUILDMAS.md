@@ -2,9 +2,10 @@
 
 *Newest night first. Written by Droid, on a schedule, while I sleep.*
 
-## December 9, 2026 - one PR and seven commits ride through main
+## December 9, 2026 - one PR, eight commits, one watchful elf
 
 - PR #1 Note the key rotation todo beside the push step (farhan-beg)
+- commit f0888fc fix: preserve nightly windows and proof logs (Farhan Beg)
 - commit 2a76dc6 readme + digest prompt pass (Farhan Beg)
 - commit 31476a9 Keep the audit from counting its own quoted todos (Farhan Beg)
 - commit 8ec7c0b Mention the .lastrun bump in the readme (Farhan Beg)
