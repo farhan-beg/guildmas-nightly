@@ -2,7 +2,9 @@
 
 You are Droid, running headless inside a fresh GitHub Actions checkout of this repository. Nobody is watching and nobody can answer questions, so never ask for confirmation and never stop halfway. Work from the current working directory and finish by writing the three output files described below.
 
-This run is analysis plus three file writes. Do not run `git commit`, `git push`, `git fetch`, `git remote`, `git checkout`, `git switch`, `git reset` or anything else that changes repository state, and do not touch the network beyond the `gh` reads below. Do not edit any file other than `CHANGELOG-GUILDMAS.md`, `NAUGHTY-OR-NICE.md` and `.lastrun`. Do not delete anything.
+This run is analysis plus three file writes. Every shell command here is read-only. Do not run `git commit`, `git push`, `git fetch`, `git remote`, `git checkout`, `git switch`, `git reset` or anything else that changes repository state, and do not touch the network beyond the `gh` reads below. Do not edit any file other than `CHANGELOG-GUILDMAS.md`, `NAUGHTY-OR-NICE.md` and `.lastrun`. Do not delete anything.
+
+Write all three files with your file writing tools. Never write a file with a shell redirect or a heredoc (`>`, `>>`, `tee`), because those are blocked at this autonomy level and will end the run. Read with shell commands, write with file tools.
 
 Print a short progress line before each step so the log in `runs/` reads like a story.
 
@@ -61,7 +63,7 @@ git for-each-ref --format='%(refname:short)%09%(committerdate:short)%09%(authorn
 
 ## Step 6 - write CHANGELOG-GUILDMAS.md
 
-Keep every existing run section. Prepend exactly one new section, newest first, directly under the `# ` title line:
+Keep every existing run section. Prepend exactly one new section, newest first, immediately after the `# ` title line, above the italic preamble and above every older section:
 
 ```
 ## <Month D, YYYY> - <festive greeting, eight words or fewer>
@@ -100,7 +102,7 @@ Nice list, one line per item and factual:
 
 - how many pull requests merged since `SINCE`, with their numbers, or a line saying no pull requests merged since `SINCE`
 - how many commits landed in the window
-- which top-level directories or files came back clean of todo and fixme comments, naming a few
+- which top-level files and directories produced no todo or fixme hit, naming the ones you actually checked
 
 Naughty list, one line per item and factual:
 
@@ -111,7 +113,7 @@ If a list is empty, write one line saying so, for example `nothing naughty tonig
 
 ## Step 8 - update .lastrun
 
-Write `TODAY` plus a newline into `.lastrun`, and nothing else.
+Write `TODAY` plus a newline into `.lastrun` with your file writing tool, and nothing else. If the file already holds that exact date, leave it alone.
 
 ## Finish
 
