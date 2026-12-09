@@ -1,10 +1,12 @@
-The digest is complete.
+Step 8 no-op: `.lastrun` already held `2026-12-09`.
 
-- **Window:** 2026-12-09 00:00:00Z to 2026-12-09, replacing the earlier same-day section.
-- **Pull requests:** 1 merged, #1 by farhan-beg.
-- **Commits:** 6 landed in the window, 4 notable after skipping the merge and nightly digest commits.
-- **Todos:** 1 real open TODO at `.github/workflows/nightly.yml:49`. The grep also matched the previous report's own quotation of that TODO; I did not count that as a separate open item.
-- **Stale branches:** 1, `origin/experiment/old-idea`, last commit 2026-09-25.
-- **Files:** wrote `CHANGELOG-GUILDMAS.md` and `NAUGHTY-OR-NICE.md`. `.lastrun` already held `2026-12-09` plus a newline, so it was left unchanged as instructed.
+Summary of the run:
 
-I verified the changelog retains its title and preamble with exactly one current section, and that `git status` shows only the two intended files changed, alongside the pre-existing `runs/2026-12-09.log` modification.
+- Window: `SINCE=2026-12-09` 00:00:00Z (from `.lastrun`, same-day second run, so the December 9 changelog section was replaced rather than duplicated)
+- Pull requests merged: 1 (#1)
+- Commits in window: 8 total, 5 notable after skipping merge and nightly-digest subjects
+- Open todo/fixme: 1 genuine hit at `.github/workflows/nightly.yml:49` (two extra grep hits were `NAUGHTY-OR-NICE.md` quoting that same TODO)
+- Stale remote branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25)
+- Files written: `CHANGELOG-GUILDMAS.md`, `NAUGHTY-OR-NICE.md`; `.lastrun` left unchanged because it already held today's date
+
+`runs/2026-12-09.log` still shows as modified; that change predates this run and I did not touch it.
