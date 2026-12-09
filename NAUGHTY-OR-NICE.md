@@ -5,8 +5,8 @@ December 9, 2026 - the nightly audit.
 ## Nice
 
 - 1 pull request merged since 2026-12-09: #1 Note the key rotation todo beside the push step (farhan-beg)
-- 8 commits landed in the window
-- No todo or fixme hits in .gitignore, .lastrun, CHANGELOG-GUILDMAS.md, LICENSE, README.md, droid-settings.json, or prompts (the only other grep hits were NAUGHTY-OR-NICE.md lines 9 and 13, which quote the key TODO below)
+- 10 commits landed in the window
+- No todo or fixme hits in .gitignore, .lastrun, CHANGELOG-GUILDMAS.md, LICENSE, README.md, droid-settings.json, or prompts (the only hit was .github/workflows/nightly.yml:49)
 
 ## Naughty
 

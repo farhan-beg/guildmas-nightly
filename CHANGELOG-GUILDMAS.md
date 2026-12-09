@@ -2,9 +2,10 @@
 
 *Newest night first. Written by Droid, on a schedule, while I sleep.*
 
-## December 9, 2026 - one PR, five commits, the elves kept working
+## December 9, 2026 - one PR nestled snug in main
 
 - PR #1 Note the key rotation todo beside the push step (farhan-beg)
+- commit 31476a9 Keep the audit from counting its own quoted todos (Farhan Beg)
 - commit 8ec7c0b Mention the .lastrun bump in the readme (Farhan Beg)
 - commit ddc7071 Keep the changelog preamble on top and refresh same-day sections (Farhan Beg)
 - commit e413c1e Tell the digest to write files with file tools, not shell redirects (Farhan Beg)

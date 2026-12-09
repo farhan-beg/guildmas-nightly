@@ -1,12 +1,14 @@
-Step 8 no-op: `.lastrun` already held `2026-12-09`.
+Done. This was a same-day rerun: `.lastrun` held `2026-12-09`, so the window was 2026-12-09 00:00:00Z and I replaced today's changelog section rather than adding a duplicate.
 
-Summary of the run:
+- Window: `SINCE=2026-12-09` 00:00:00Z through now
+- Pull requests merged: 1 (#1 "Note the key rotation todo beside the push step", farhan-beg)
+- Commits in window: 10 total; 6 notable after skipping merge and nightly-digest subjects
+- Open todo/fixme: 1 (`.github/workflows/nightly.yml:49`)
+- Stale remote branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25); `origin/chore/note-key-rotation` is current
 
-- Window: `SINCE=2026-12-09` 00:00:00Z (from `.lastrun`, same-day second run, so the December 9 changelog section was replaced rather than duplicated)
-- Pull requests merged: 1 (#1)
-- Commits in window: 8 total, 5 notable after skipping merge and nightly-digest subjects
-- Open todo/fixme: 1 genuine hit at `.github/workflows/nightly.yml:49` (two extra grep hits were `NAUGHTY-OR-NICE.md` quoting that same TODO)
-- Stale remote branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25)
-- Files written: `CHANGELOG-GUILDMAS.md`, `NAUGHTY-OR-NICE.md`; `.lastrun` left unchanged because it already held today's date
+Files written:
+- `CHANGELOG-GUILDMAS.md` — today's section replaced in place, preamble and title preserved
+- `NAUGHTY-OR-NICE.md` — full rewrite
+- `.lastrun` — left untouched, already `2026-12-09`
 
-`runs/2026-12-09.log` still shows as modified; that change predates this run and I did not touch it.
+`git status` shows only those two tracked edits (plus the pre-existing `runs/2026-12-09.log` log churn from the harness). No repository state was changed beyond the two output files.
