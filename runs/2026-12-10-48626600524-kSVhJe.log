@@ -1,0 +1,10 @@
+Wrote the nightly digest. The window was quiet on new PRs but carried the Dec 9 commits forward.
+
+- Window used: `2026-12-09` 00:00 UTC → `2026-12-10` (`.lastrun` had `2026-12-08` / `2026-12-09`, so new day started from stored `ran`)
+- PRs merged: 1 (`#1`)
+- Commits after skipping digest and merge commits: 8
+- Todos found: 1 (`.github/workflows/nightly.yml:50`)
+- Stale remote branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25)
+- Files written: `CHANGELOG-GUILDMAS.md`, `NAUGHTY-OR-NICE.md`, `.lastrun`
+
+The changelog diff is additive only (+12 lines), so the December 9 section and everything below it is preserved byte for byte.
