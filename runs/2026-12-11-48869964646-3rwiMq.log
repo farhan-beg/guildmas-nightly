@@ -1,0 +1,14 @@
+Tonight's digest is written. The window held no PRs and no non-digest commits, so per the fallback I listed the five most recent commits and marked the window quiet.
+
+**Window:** SINCE `2026-12-10` → TODAY `2026-12-11` (new day, so the window started from the stored run date).
+- PR count: 0 (the only merged PR, #1, merged `2026-12-09T05:16:21Z`, falls before the window)
+- Commit count: 0 in window (only the excluded nightly digest commit); 5 recent commits used as fallback
+- Todo count: 1 (`.github/workflows/nightly.yml:50`)
+- Stale branch count: 1 (`origin/experiment/old-idea`, last commit `2026-09-25`); `origin/chore/note-key-rotation` is 2 days old and not stale
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` (new `December 11, 2026` section on top; older sections unchanged byte for byte)
+- `NAUGHTY-OR-NICE.md` (full rewrite)
+- `.lastrun` (`2026-12-10` then `2026-12-11`, each newline-terminated)
+
+No repo state was changed beyond those three files; the untracked `runs/…log` was already present at session start.

@@ -1,11 +1,11 @@
 # Naughty or Nice
 
-December 10, 2026 - the nightly audit.
+December 11, 2026 - the nightly audit.
 
 ## Nice
 
-- 1 pull request merged since 2026-12-09: #1 Note the key rotation todo beside the push step (farhan-beg)
-- 8 commits landed in the window after skipping digest and merge commits
+- No pull requests merged since 2026-12-10
+- The window was quiet: only the nightly digest commit arrived, which the audit skips
 - Top-level files clean in the todo scan: .gitignore, .lastrun, CHANGELOG-GUILDMAS.md, LICENSE, README.md and droid-settings.json
 
 ## Naughty
