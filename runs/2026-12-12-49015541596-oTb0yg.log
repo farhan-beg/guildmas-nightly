@@ -1,0 +1,16 @@
+Done. All three files written and the changelog diff shows only the new section added, with older sections untouched.
+
+**Tonight's window:** SINCE `2026-12-11` → TODAY `2026-12-12` (new day, so the window started from `.lastrun`'s stored run date).
+
+**Counts:**
+- PRs: 0. The search returned nothing, and the fallback scan of the last 100 merged found only PR #1, merged 2026-12-09, before the window.
+- Commits: 0 in the window. The only commit since SINCE was the 2026-12-11 nightly digest commit, which is skipped. Fell back to the five most recent non-digest commits and said the window was quiet.
+- Todos: 1. `.github/workflows/nightly.yml:50` — rotate the Nebius key before it expires.
+- Stale branches: 1. `origin/experiment/old-idea` last commit 2026-09-25 (>30 days). `origin/chore/note-key-rotation` (2026-12-09) is not stale.
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — new December 12 section on top under the preamble, existing sections preserved byte for byte.
+- `NAUGHTY-OR-NICE.md` — full rewrite for December 12.
+- `.lastrun` — `2026-12-11` then `2026-12-12`.
+
+No shell redirects or repo-state changes were used beyond the reads above. The untracked `runs/` log was already present at session start and was left alone.
