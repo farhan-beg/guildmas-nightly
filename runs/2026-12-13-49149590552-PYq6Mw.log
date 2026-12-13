@@ -1,0 +1,16 @@
+Done. Tonight's window was quiet, so the section notes the window and falls back to the five most recent commits as instructed.
+
+**Window:** 2026-12-12 00:00:00 UTC → 2026-12-13 (`.lastrun` had `ran = 2026-12-12`, so a new day starts the window there)
+
+**Counts:**
+- PRs merged: 0 (the `gh` search returned `[]`; the unfiltered fallback listed only PR #1, merged 2026-12-09, outside the window)
+- Commits: 0 in the window after skipping the nightly digest commit; fallback shows the 5 most recent non-digest commits
+- Todos: 1 (`.github/workflows/nightly.yml:50`)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25); `origin/chore/note-key-rotation` is 4 days old, so not stale
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — new December 13 section inserted below the preamble; diff is a pure insertion, older sections byte-for-byte unchanged
+- `NAUGHTY-OR-NICE.md` — full rewrite
+- `.lastrun` — `2026-12-12` / `2026-12-13`
+
+`git status` shows only those three modified; the untracked `runs/2026-12-13-...log` was created by the harness, not edited. No git state was changed and no network reads were made beyond the `gh pr list` calls.
