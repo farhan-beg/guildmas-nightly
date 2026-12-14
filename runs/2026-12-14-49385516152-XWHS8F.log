@@ -1,0 +1,16 @@
+Tonight's digest is written. The window held no PRs and no non-digest commits, so it was a quiet night; the current TODO and the one stale branch are the same ones the elves have been watching.
+
+**Window:** SINCE 2026-12-13 through TODAY 2026-12-14 (UTC)
+
+**Counts:**
+- PRs merged: 0 (the only merged PR in the repo, #1, merged 2026-12-09, predates the window)
+- Commits: 0 in the window after skipping the nightly digest commit; fell back to the five most recent non-digest commits, all from 2026-12-09
+- TODOs: 1 (`.github/workflows/nightly.yml:50`)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25, about 80 days idle); `origin/chore/note-key-rotation` is only 5 days idle, so it stays off the naughty list
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` (new December 14 section on top, older sections unchanged)
+- `NAUGHTY-OR-NICE.md` (full rewrite)
+- `.lastrun` (`2026-12-13`, `2026-12-14`)
+
+`gh` worked fine for both the filtered and fallback merged-PR queries. No other repo files were touched.
