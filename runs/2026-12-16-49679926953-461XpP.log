@@ -1,0 +1,15 @@
+Nightly digest complete. The read-only commands all succeeded; no failures to report.
+
+**Window used:** 2026-12-14 00:00:00 UTC → 2026-12-16 (new day, so start moved from stored `ran` 2026-12-14)
+
+- **PR count:** 0 merged (`gh pr list` returned `[]`, not a failure)
+- **Commit count:** 1 in the window, the nightly digest commit, which the rules skip; window treated as quiet, so the five most recent non-digest commits are shown
+- **Todo count:** 1 (`.github/workflows/nightly.yml:50`)
+- **Stale branch count:** 1 (`origin/experiment/old-idea`, last commit 2026-09-25); `origin/chore/note-key-rotation` is 7 days idle, not stale
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — new December 16 section added on top; diff confirms all older sections are untouched
+- `NAUGHTY-OR-NICE.md` — full rewrite
+- `.lastrun` — `2026-12-14` then `2026-12-16`, each newline-terminated
+
+Nothing else was modified or deleted.
