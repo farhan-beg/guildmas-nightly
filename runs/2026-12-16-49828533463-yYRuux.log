@@ -1,0 +1,16 @@
+Done. Verification confirms the changelog kept all 7 sections with older ones byte-for-byte identical, and only the audit wording changed.
+
+## Tonight's digest summary
+
+- **Window used:** 2026-12-14 00:00:00 UTC → 2026-12-16 (same-day rerun; stored `since` reused)
+- **PRs merged:** 0 in window (fallback PR #1 merged 2026-12-09, before the window, so excluded)
+- **Commits:** 0 in window (only nightly digest commits, which are skipped); fell back to the 5 most recent real commits and noted the quiet window
+- **Open todos:** 1 — `.github/workflows/nightly.yml:50`
+- **Stale branches:** 1 — `origin/experiment/old-idea` (last commit 2026-09-25, 82 days idle)
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — today's section replaced, older sections preserved exactly
+- `NAUGHTY-OR-NICE.md` — full rewrite
+- `.lastrun` — `2026-12-14` / `2026-12-16`
+
+Note: `gh` worked and returned the unfiltered fallback normally; no command failures. The untracked `runs/…log` predates this run and was left untouched.
