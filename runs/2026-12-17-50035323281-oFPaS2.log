@@ -1,0 +1,16 @@
+Tonight's digest is written. The window held no PRs and only nightly digest commits, so the changelog falls back to the five most recent real commits and says the window was quiet.
+
+**Window:** 2026-12-16 00:00:00 UTC → 2026-12-17 (today; `.lastrun` held 2026-12-14 / 2026-12-16, new day so SINCE = prior run date)
+
+**Counts:**
+- Merged PRs: 0
+- Commits in window: 0 (both commits since SINCE were nightly digest commits, which are skipped; 5 recent commits shown as the fallback)
+- Todos: 1 (`.github/workflows/nightly.yml:50`, the Nebius key rotation note)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25); `origin/chore/note-key-rotation` is 8 days old and not stale
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — new December 17 section inserted under the preamble; `git diff` confirms a pure 10-line insertion with all older sections untouched
+- `NAUGHTY-OR-NICE.md` — full rewrite
+- `.lastrun` — `2026-12-16\n2026-12-17\n`
+
+Only those three tracked files were modified; no other state changed.
