@@ -1,0 +1,15 @@
+Nightly digest complete. All three files written and the run marker is exact.
+
+**Window used:** 2026-12-17 00:00:00 UTC → 2026-12-18 (new day, so start came from the stored `ran` date of 2026-12-17).
+
+- **PRs merged in window:** 0. The search returned `[]`; the unfiltered fallback listed only PR #1, merged 2026-12-09, which is outside the window.
+- **Commits in window:** 0 after skipping the nightly digest commit `cf64fd3`. The five most recent non-digest commits are shown instead, with the section noting the quiet window.
+- **Open todos:** 1, at `.github/workflows/nightly.yml:50` (Nebius key rotation).
+- **Stale branches:** 1, `origin/experiment/old-idea` last commit 2026-09-25 (84 days idle). `origin/chore/note-key-rotation` is 9 days old, so not stale.
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — new December 18 section inserted above the preamble-adjacent older entries; diff is purely additive (10 lines, all older sections byte-identical)
+- `NAUGHTY-OR-NICE.md` — full rewrite
+- `.lastrun` — `2026-12-17\n2026-12-18\n`
+
+`git status` shows only those three modified; the untracked `runs/2026-12-18-...log` was already present at session start and was left alone.
