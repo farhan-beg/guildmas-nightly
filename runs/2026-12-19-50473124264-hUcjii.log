@@ -1,0 +1,16 @@
+Nightly digest complete. The window was quiet: no PRs merged and no commits beyond the skipped nightly digest, so the changelog falls back to the five most recent non-digest commits and says so.
+
+Window used: `2026-12-18` 00:00:00 UTC through `2026-12-19` (stored ran date became the new since, since the run date changed).
+
+Counts:
+- PRs merged: 0 (PR #1 merged 2026-12-09, before the window)
+- Commits in window: 0 beyond the nightly digest commit `bf6ceee`, which is skipped; 5 fallback commits listed
+- Todos: 1 (`.github/workflows/nightly.yml:50`)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25; `origin/chore/note-key-rotation` is 10 days old, not stale)
+
+Files written:
+- `CHANGELOG-GUILDMAS.md` - added today's section at the top; all older sections unchanged (diff is a pure insertion)
+- `NAUGHTY-OR-NICE.md` - full rewrite
+- `.lastrun` - `2026-12-18` then `2026-12-19`
+
+Only those three files were modified. The untracked `runs/2026-12-19-50473124264-hUcjii.log` was already present and was left alone.

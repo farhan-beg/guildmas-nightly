@@ -1,10 +1,10 @@
 # Naughty or Nice
 
-December 18, 2026 - the nightly audit.
+December 19, 2026 - the nightly audit.
 
 ## Nice
 
-- No pull requests merged since 2026-12-17
+- No pull requests merged since 2026-12-18
 - No commits landed in the window beyond the nightly digest commits, which the audit skips
 - Top-level files clean in the todo scan: .gitignore, .lastrun, CHANGELOG-GUILDMAS.md, LICENSE, README.md and droid-settings.json
 
