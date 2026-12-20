@@ -1,0 +1,11 @@
+Tonight's digest is written. The window held no PRs and only the nightly digest commit, so the changelog falls back to the five most recent real commits and says the window was quiet.
+
+**Window:** 2026-12-19 00:00:00 UTC → 2026-12-20 (stored `ran` advanced, same-day `since` reused).
+**Counts:** 0 PRs, 0 qualifying commits in the window (5 fallback commits listed), 1 TODO, 1 stale branch.
+
+Files written:
+- `CHANGELOG-GUILDMAS.md` — new December 20 section on top; `git diff` confirms only an addition, the older sections are untouched.
+- `NAUGHTY-OR-NICE.md` — full rewrite. Nice: no merged PRs, no non-digest commits, top-level files clean. Naughty: the key-rotation TODO at `.github/workflows/nightly.yml:50` and `origin/experiment/old-idea` (last commit 2026-09-25). `origin/chore/note-key-rotation` (2026-12-09) is not stale.
+- `.lastrun` — `2026-12-19` then `2026-12-20`, 22 bytes.
+
+`gh` succeeded and returned an empty merged list; no command failed. `runs/2026-12-20-50610364687-SQU01P.log` was already untracked and left alone.
