@@ -1,0 +1,16 @@
+Done. All three files are written and verified; older changelog sections are untouched (the diff shows only 10 added lines, no deletions).
+
+**Window used:** 2026-12-20 → 2026-12-21 (stored ran date, since today is a new day)
+
+**Counts:**
+- PRs merged: 0
+- Commits: 0 qualifying in-window (the only commit was `fc8fc0b`, the nightly digest, which is skipped). The window was quiet, so the section shows the five most recent non-digest commits as fallback.
+- Todos: 1 (`.github/workflows/nightly.yml:50`)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25). `origin/chore/note-key-rotation` is 12 days idle, so not stale.
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — new December 21 section prepended under the preamble
+- `NAUGHTY-OR-NICE.md` — full rewrite for tonight's audit
+- `.lastrun` — `2026-12-20` then `2026-12-21`, each newline-terminated
+
+`gh` worked and returned no merged PRs both with the search filter and the fallback check, so tonight's "no PRs" line is real rather than an error. The only other working-tree change is the harness's own untracked log in `runs/`, which I left alone.
