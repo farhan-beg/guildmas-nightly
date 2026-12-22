@@ -1,0 +1,16 @@
+Digest done for the window 2026-12-21 → 2026-12-22 UTC.
+
+**Window used:** since 2026-12-21, today 2026-12-22 (previous `.lastrun` held 2026-12-20 / 2026-12-21, so the new day started from stored `ran`).
+
+**Counts**
+- Merged PRs in window: 0. The search returned nothing, and the unfiltered fallback listed only PR #1 ("Note the key rotation todo beside the push step", merged 2026-12-09), which is before SINCE.
+- Commits in window: 0 after filtering. The only one was the nightly digest commit `11fac12`, which the rules skip, so the changelog falls back to the five most recent non-digest commits and says the window was quiet.
+- Open todos: 1, at `.github/workflows/nightly.yml:50` (the Nebius key rotation note).
+- Stale branches: 1, `origin/experiment/old-idea` last commit 2026-09-25. `origin/chore/note-key-rotation` (2026-12-09) is 13 days idle, under the 30-day line, so it is not stale.
+
+**Files written**
+- `CHANGELOG-GUILDMAS.md` — new December 22 section inserted under the preamble; the 12 older sections are untouched (diff is +10 lines, no deletions).
+- `NAUGHTY-OR-NICE.md` — full rewrite for tonight.
+- `.lastrun` — `2026-12-21` then `2026-12-22`, each newline-terminated.
+
+`git diff --stat` confirms only those three files changed. Nothing outside the allowed set was touched, and no repo state was modified. `gh` worked; the one caveat is that the filtered search returned an empty list rather than an error, so the fallback list was what confirmed no PRs landed in the window.
