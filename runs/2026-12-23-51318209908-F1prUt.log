@@ -1,0 +1,20 @@
+Nightly digest complete. The window had no PRs, and its only commit was the nightly digest commit, so the changelog uses the five-commit quiet-window fallback.
+
+**Checks run:** the window calculation, `gh pr list` for merged PRs since 2026-12-22 (empty; the unfiltered fallback listed only PR #1, merged 2026-12-09, before the window), `git log` since the window start (only commit `2097f92 chore: nightly guildmas digest 2026-12-22`, skipped as a digest commit), the TODO grep (one hit), and `git for-each-ref` for remote branches.
+
+**Results:**
+- Window: since 2026-12-22, run date 2026-12-23
+- PRs merged in window: 0
+- Commits in window after filtering: 0 (fallback shows the five most recent non-digest commits)
+- Open todos: 1
+  - `.github/workflows/nightly.yml:50` - TODO: rotate the Nebius key before it expires, this repo runs on a personal BYOK key
+- Stale branches: 1
+  - `origin/experiment/old-idea` - last commit 2026-09-25
+  - `origin/chore/note-key-rotation` (2026-12-09) is not stale at 14 days idle
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` - new December 23 section inserted under the preamble; diff is additions only, older sections byte for byte
+- `NAUGHTY-OR-NICE.md` - full rewrite
+- `.lastrun` - `2026-12-22` then `2026-12-23`
+
+I touched nothing else; the existing untracked file in `runs/` was left as is.

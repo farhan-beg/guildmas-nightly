@@ -1,14 +1,14 @@
 # Naughty or Nice
 
-December 22, 2026 - the nightly audit.
+December 23, 2026 - the nightly audit.
 
 ## Nice
 
-- No pull requests merged since 2026-12-21
-- No commits landed in the window beyond the nightly digest commits, which the audit skips
-- Top-level files clean in the todo scan: .gitignore, .lastrun, CHANGELOG-GUILDMAS.md, LICENSE, README.md and droid-settings.json
+- No PRs merged since December 22, 2026
+- No commits landed in the window; the last five were f0888fc, 2a76dc6, 31476a9, 8ec7c0b, ddc7071, all December 9, 2026
+- Clean top-level files: CHANGELOG-GUILDMAS.md, LICENSE, README.md, droid-settings.json
 
 ## Naughty
 
-- .github/workflows/nightly.yml:50 - # TODO: rotate the Nebius key before it expires, this repo runs on a personal BYOK key
+- .github/workflows/nightly.yml:50 - TODO: rotate the Nebius key before it expires, this repo runs on a personal BYOK key
 - origin/experiment/old-idea - last commit 2026-09-25
