@@ -1,0 +1,16 @@
+Done. The window was quiet, so tonight's entry uses the five-commit fallback.
+
+**Window used:** 2026-12-23 00:00:00 UTC → today 2026-12-24 (new day, so start moved from stored `since` to stored `ran`).
+
+**Counts**
+- Merged PRs since 2026-12-23: 0 (the unfiltered last-100 fallback shows only PR #1, merged 2026-12-09)
+- Commits in window: 0 after skipping the nightly digest commit; fallback lists the five most recent real commits, all 2026-12-09
+- Open todos: 1 (`.github/workflows/nightly.yml:50`)
+- Stale remote branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25; `origin/chore/note-key-rotation` is 15 days old, not stale)
+
+**Files written**
+- `CHANGELOG-GUILDMAS.md` — new December 24 section inserted directly under the preamble; older sections untouched (diff is a single 10-line insertion)
+- `NAUGHTY-OR-NICE.md` — full rewrite
+- `.lastrun` — `2026-12-23` then `2026-12-24`, each newline-terminated
+
+The only other change in the tree is the pre-existing untracked `runs/2026-12-24-51572987154-bWZdqu.log`, which I left alone. No repo state changes beyond those three files.
