@@ -1,0 +1,15 @@
+Done. All three files are written and verified.
+
+## Tonight's digest summary
+
+- **Window used:** 2026-12-24 00:00:00 UTC → today 2026-12-25 (stored `ran` from `.lastrun`; not a same-day rerun)
+- **PRs merged in window:** 0 (the only merged PR, #1 on 2026-12-09, predates the window)
+- **Commits in window:** 0 qualifying (only the 2026-12-24 nightly digest commit landed, which is skipped); fell back to the 5 most recent non-digest commits, all Farhan Beg on 2026-12-09
+- **Open todos:** 1 (`.github/workflows/nightly.yml:50`, the Nebius key rotation note)
+- **Stale branches:** 1 (`origin/experiment/old-idea`, last commit 2026-09-25); `origin/chore/note-key-rotation` (2026-12-09) is not stale
+- **Files written:**
+  - `CHANGELOG-GUILDMAS.md` — new December 25 section inserted under the preamble; all 15 older sections left byte-for-byte intact
+  - `NAUGHTY-OR-NICE.md` — full rewrite
+  - `.lastrun` — `2026-12-24` / `2026-12-25`
+
+The PR search returned an empty array, so I used the unfiltered last-100 fallback and filtered by `mergedAt`, as instructed. `git status` confirms only those three tracked files changed; the untracked `runs/` log was already there at session start and was left alone.
