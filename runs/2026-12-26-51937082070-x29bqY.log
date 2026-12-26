@@ -1,0 +1,14 @@
+Nightly digest complete for the **2026-12-25 → 2026-12-26** window (starts 2026-12-25 00:00:00 UTC).
+
+**Results**
+- PRs merged in window: **0** (`gh` worked; the only merged PR is #1 from 2026-12-09)
+- Commits in window: **0** reportable (only the skipped `chore: nightly guildmas digest 2026-12-25` bot commit), so the changelog shows the five most recent non-digest commits as the fallback
+- Open todos: **1** (`.github/workflows/nightly.yml:50`)
+- Stale remote branches: **1** (`origin/experiment/old-idea`, last commit 2026-09-25); `origin/chore/note-key-rotation` is 17 days old and not stale
+
+**Files written**
+- `CHANGELOG-GUILDMAS.md` - added the December 26 section above December 25; `git diff` confirms 10 insertions and no changes to older sections
+- `NAUGHTY-OR-NICE.md` - full rewrite with the real PR, commit, todo, and branch findings
+- `.lastrun` - set to `2026-12-25` / `2026-12-26`
+
+Repo state shows only those three tracked files modified; the untracked runs log was already present before the run.
