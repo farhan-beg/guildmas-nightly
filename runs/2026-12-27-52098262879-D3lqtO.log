@@ -1,0 +1,15 @@
+Nightly digest done. The window was quiet: no merged PRs, and the only commit after 2026-12-26 was the nightly digest commit itself, which is skipped, so I fell back to the five most recent real commits and said so in the section.
+
+**Window used:** 2026-12-26 → 2026-12-27 (new day, so it started from the stored run date)
+
+- Merged PRs: 0 (gh returned an empty list cleanly)
+- Commits in window: 0 after skipping the digest commit `d6c0c92`
+- Open todos: 1 (`nightly.yml:50`, the Nebius key rotation note)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25; `origin/chore/note-key-rotation` is 18 days old, not stale)
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — today's section inserted directly under the preamble; diff is a pure 10-line insertion, so all older sections stay byte for byte
+- `NAUGHTY-OR-NICE.md` — full rewrite: nice list and one todo plus one stale branch under naughty
+- `.lastrun` — `2026-12-26` then `2026-12-27`
+
+`git status` shows only those three modified files, alongside the pre-existing untracked run log. No other files touched, nothing deleted.
