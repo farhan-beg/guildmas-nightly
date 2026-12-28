@@ -1,11 +1,11 @@
 # Naughty or Nice
 
-December 27, 2026 - the nightly audit.
+December 28, 2026 - the nightly audit.
 
 ## Nice
 
-- No PRs merged since December 26, 2026
-- One commit landed in the window: the nightly digest d6c0c92 itself, so no other presents to unwrap
+- No PRs merged since December 27, 2026
+- One commit landed in the window: the nightly digest 5d7287b itself, so no other presents to unwrap
 - Clean top-level files: CHANGELOG-GUILDMAS.md, LICENSE, README.md, droid-settings.json, .gitignore, .lastrun, prompts/
 
 ## Naughty

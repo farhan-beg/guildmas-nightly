@@ -1,0 +1,16 @@
+Done. The three files are written and verified.
+
+**Window:** since `2026-12-27` (new day, so the start moved up from the stored `ran` of 2026-12-27), through `2026-12-28`.
+
+**What I found**
+- **Merged PRs:** 0. The filtered query returned `[]`; the unfiltered fallback listed only PR #1, merged 2026-12-09, outside the window.
+- **Commits:** 1 in the window, and it was the nightly digest commit `5d7287b` itself. Since that's excluded, I fell back to the five most recent real commits (`f0888fc` through `ddc7071`, all 2026-12-09 by Farhan Beg) and said the window was quiet.
+- **Todos:** 1, at `.github/workflows/nightly.yml:50` (the Nebius key rotation note). Left untouched.
+- **Remote branches:** 1 stale of 2 non-main refs. `origin/experiment/old-idea` last moved 2026-09-25 (94 days). `origin/chore/note-key-rotation` is 19 days old, so not stale.
+
+**Files written**
+- `CHANGELOG-GUILDMAS.md`: inserted today's section under the preamble. The diff is a pure 10-line insertion, so all 18 older sections are byte-for-byte unchanged.
+- `NAUGHTY-OR-NICE.md`: full rewrite with today's date, the digest commit, the clean top-level files, the one todo, and the one stale branch.
+- `.lastrun`: `2026-12-27` then `2026-12-28`, each newline-terminated.
+
+`gh` worked fine, and no command failed. The one other change in the tree is the untracked harness log under `runs/`, which I left alone.
