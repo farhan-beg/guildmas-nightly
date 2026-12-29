@@ -1,0 +1,16 @@
+Job complete. Tonight's digest is written.
+
+**Window used:** 2026-12-28 00:00:00 UTC → 2026-12-29 (`.lastrun` had `2026-12-27` / `2026-12-28`, and since the stored run date was not today, `SINCE` advanced to the stored run date `2026-12-28`).
+
+**Counts:**
+- PRs merged in window: **0**. The `merged:>=2026-12-28` search returned `[]`; the unfiltered fallback listed only PR #1 (merged 2026-12-09), which is before the window, so it was excluded.
+- Commits in window: **0** qualifying. The only commit since 2026-12-28 was the nightly digest `1309a7e`, which is skipped, so I fell back to the five most recent real commits (`f0888fc`, `2a76dc6`, `31476a9`, `8ec7c0b`, `ddc7071`) and said the window was quiet.
+- Open todos: **1**, `.github/workflows/nightly.yml:50` (key rotation TODO), left untouched.
+- Stale branches: **1**, `origin/experiment/old-idea` at 2026-09-25 (95 days idle). `origin/chore/note-key-rotation` is 20 days old, so not stale.
+
+**Files written:**
+- `CHANGELOG-GUILDMAS.md` — new December 29 section inserted under the preamble; exactly one such section exists, and the diff is a pure 10-line insertion with all older sections untouched.
+- `NAUGHTY-OR-NICE.md` — full rewrite with one todo and one stale branch under Naughty.
+- `.lastrun` — `2026-12-28` then `2026-12-29`, both newline-terminated.
+
+`git status` shows only those three modified files; the untracked `runs/2026-12-29-…log` is this run's own log, left in place. No commits, pushes, or fetches were run.
