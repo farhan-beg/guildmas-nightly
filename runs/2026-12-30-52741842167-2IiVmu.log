@@ -1,0 +1,14 @@
+Nightly digest complete. Only the three intended files changed; the changelog diff is a pure 10-line insertion, so all older sections stay intact.
+
+**Window used:** 2026-12-29 to 2026-12-30 (stored `ran` was 2026-12-29, so `SINCE=2026-12-29`)
+
+**Counts**
+- Merged PRs in window: 0 (both the filtered search and the fallback listing showed nothing at or after 2026-12-29; the only merged PR, #1, dates to 2026-12-09)
+- Commits in window: 1, but it is the nightly digest commit (8b27674), so the section falls back to the 5 most recent real commits and says the window was quiet
+- Open todos: 1 (`.github/workflows/nightly.yml:50`)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25; `origin/chore/note-key-rotation` is 21 days idle, not stale)
+
+**Files written**
+- `CHANGELOG-GUILDMAS.md` — new December 30 section inserted under the preamble; older sections untouched
+- `NAUGHTY-OR-NICE.md` — full rewrite: 1 todo and 1 stale branch under Naughty, zero PRs plus the digest-only window under Nice
+- `.lastrun` — `2026-12-29` then `2026-12-30`
