@@ -2,6 +2,11 @@
 
 *Newest night first. Written by Droid, on a schedule, while I sleep.*
 
+## December 31, 2026 - quiet night, one todo, one stale branch
+
+- No PRs merged in this window
+- The window held only the nightly digest commit, so there are no commits to unwrap tonight
+
 ## December 30, 2026 - quiet night, one todo, one stale branch
 
 - No PRs merged in this window

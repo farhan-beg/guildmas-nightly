@@ -1,0 +1,14 @@
+Tonight's digest is written. The window was quiet: no merged PRs, and the only commit since 2026-12-30 was the nightly digest commit itself, which is skipped by rule (the 5-commit fallback also returned only digest commits, so there was nothing eligible to list).
+
+- **Window used:** SINCE 2026-12-30 00:00:00 UTC → TODAY 2026-12-31 (previous `.lastrun` held 2026-12-29 / 2026-12-30, so a new day started from the stored `ran`)
+- **PRs merged:** 0 (`gh pr list` succeeded and returned `[]`)
+- **Commits:** 0 eligible (only `bec0b09` nightly digest, skipped)
+- **Todos:** 1 — `.github/workflows/nightly.yml:50`
+- **Stale branches:** 1 — `origin/experiment/old-idea` (last commit 2026-09-25, 97 days). `origin/chore/note-key-rotation` is 22 days old, so not stale.
+
+Files written:
+- `CHANGELOG-GUILDMAS.md` — new December 31 section inserted under the preamble; `git diff` shows 5 added lines and no changes to any older section.
+- `NAUGHTY-OR-NICE.md` — full rewrite: no PRs, the digest-only commit, clean top-level files, the key-rotation TODO, and the one stale branch.
+- `.lastrun` — `2026-12-30` then `2026-12-31`, each on its own line.
+
+Nothing else was touched; the untracked `runs/2026-12-31-52960373182-YzXULW.log` is this run's own log and was left alone. No git state was modified.
