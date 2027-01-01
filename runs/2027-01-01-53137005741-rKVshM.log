@@ -1,0 +1,16 @@
+Digest complete for New Year's night.
+
+**Window used:** 2026-12-31 00:00:00 UTC → 2027-01-01 (new-day run, so SINCE advanced from the stored ran date of 2026-12-31).
+
+**Counts**
+- PRs merged: 0 (`gh pr list` returned `[]`, no fallback needed)
+- Commits in window: 0 usable. The only commit was `a2fadd5` (the nightly digest itself), so the section falls back to the five most recent real commits and says the window was quiet.
+- Todos: 1 (`.github/workflows/nightly.yml:50`, the Nebius key rotation note)
+- Stale branches: 1 (`origin/experiment/old-idea`, last commit 2026-09-25, about 98 days). `origin/chore/note-key-rotation` is 23 days idle, so it stays off the naughty list this time.
+
+**Files written**
+- `CHANGELOG-GUILDMAS.md` — today's section on top under the preamble. The diff is purely additive (10 insertions, 0 deletions), so all 22 older sections are intact, and there is exactly one January 1 section.
+- `NAUGHTY-OR-NICE.md` — full rewrite: no PRs, the digest-only commit, seven clean top-level files, the one todo, the one stale branch.
+- `.lastrun` — `2026-12-31` then `2027-01-01`, each newline-terminated.
+
+Nothing else was touched; the untracked runs log that was already in the checkout is unchanged.
