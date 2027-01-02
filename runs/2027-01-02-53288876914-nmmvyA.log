@@ -1,0 +1,16 @@
+Done. All three files written and verified; only an insertion in the changelog (10 added lines, none removed), so older sections are untouched.
+
+**Window used:** SINCE `2027-01-01` → TODAY `2027-01-02` (from stored `.lastrun`: since 2026-12-31, ran 2027-01-01, new day so window starts at ran).
+
+**Counts**
+- Merged PRs: 0 (`gh pr list` returned `[]` — not a failure)
+- Commits in window: 0 counted. The window held only `38c65c1 chore: nightly guildmas digest 2027-01-01`, which is skipped, so I fell back to the 5 most recent non-digest commits (`f0888fc`, `2a76dc6`, `31476a9`, `8ec7c0b`, `ddc7071`) and said so in the section.
+- Open todos: 1 — `.github/workflows/nightly.yml:50`
+- Stale branches: 1 — `origin/experiment/old-idea` (last commit 2026-09-25, ~99 days). `origin/chore/note-key-rotation` is 2026-12-09, about 24 days, so not stale.
+
+**Files written**
+- `CHANGELOG-GUILDMAS.md` — new `## January 2, 2027 - quiet start to the year, one stale branch` section under the preamble; January 1 and everything below unchanged.
+- `NAUGHTY-OR-NICE.md` — full rewrite: no PRs, the one digest commit, seven clean top-level entries; naughty has the key-rotation todo and the stale branch.
+- `.lastrun` — `2027-01-01\n2027-01-02\n` (confirmed by byte dump).
+
+Two notes from the run, stated plainly: there were no PRs at all in the window and no non-digest commits in it, so tonight's changelog leans on the fallback list rather than fresh work. The pre-existing untracked `runs/2027-01-02-53288876914-nmmvyA.log` was there at session start and I left it alone.
